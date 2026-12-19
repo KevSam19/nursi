@@ -2,7 +2,7 @@
   "expo": {
     "name": "NURSI",
     "slug": "nursi",
-    "version": "1.2.2",
+    "version": "1.2.1",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "nursi",
@@ -23,7 +23,7 @@
         "ITSAppUsesNonExemptEncryption": true,
         "NSFaceIDUsageDescription": "NURSI no usa Face ID; la protección del dispositivo la gestiona el sistema."
       },
-      "buildNumber": "3"
+      "buildNumber": "4"
     },
     "android": {
       "package": "mx.nursi.app",
@@ -33,7 +33,7 @@
       },
       "allowBackup": false,
       "softwareKeyboardLayoutMode": "resize",
-      "versionCode": 3
+      "versionCode": 4
     },
     "plugins": [
       "expo-router",

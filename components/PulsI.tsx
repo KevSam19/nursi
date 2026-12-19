@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useId } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import Svg, { Circle, Ellipse, G, Line, Path, Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 import Animated, {
@@ -243,6 +243,7 @@ function Extra({ mood }: { mood: PulsiMood }) {
  */
 export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: PulsIProps) {
   const theme = useTheme();
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
   const motion = animated && !theme.reduceMotion;
   const bob = useSharedValue(0);
   const tilt = useSharedValue(0);
@@ -332,15 +333,15 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
       <Animated.View style={[{ width: size, height, marginTop: 6 * scale }, robotStyle]}>
         <Svg width={size} height={height} viewBox="0 0 200 210">
           <Defs>
-            <LinearGradient id="pulsiShell" x1="0" y1="0" x2="1" y2="1">
+            <LinearGradient id={`pulsiShell-${uid}`} x1="0" y1="0" x2="1" y2="1">
               <Stop offset="0" stopColor="#FFFFFF" />
               <Stop offset="1" stopColor="#CDEFEA" />
             </LinearGradient>
-            <LinearGradient id="pulsiTeal" x1="0" y1="0" x2="1" y2="1">
+            <LinearGradient id={`pulsiTeal-${uid}`} x1="0" y1="0" x2="1" y2="1">
               <Stop offset="0" stopColor="#55E1D2" />
               <Stop offset="1" stopColor="#0E8C86" />
             </LinearGradient>
-            <LinearGradient id="pulsiScreen" x1="0" y1="0" x2="0" y2="1">
+            <LinearGradient id={`pulsiScreen-${uid}`} x1="0" y1="0" x2="0" y2="1">
               <Stop offset="0" stopColor="#123F4A" />
               <Stop offset="1" stopColor="#071F2A" />
             </LinearGradient>
@@ -349,17 +350,17 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
           <Extra mood={mood} />
           {/* Antena y cofia clínica */}
           <Circle cx={100} cy={5} r={5} fill="#F4B740" />
-          <Rect x={70} y={7} width={60} height={26} rx={12} fill="url(#pulsiShell)" stroke={TEAL} strokeWidth={4} />
+          <Rect x={70} y={7} width={60} height={26} rx={12} fill={`url(#pulsiShell-${uid})`} stroke={TEAL} strokeWidth={4} />
           <Rect x={97} y={9} width={6} height={16} rx={2} fill={TEAL} />
           <Rect x={92} y={14} width={16} height={6} rx={2} fill={TEAL} />
           {/* Orejas / audífonos */}
           <Circle cx={30} cy={80} r={10} fill="#2EC4B6" stroke={TEAL} strokeWidth={3.5} />
           <Circle cx={170} cy={80} r={10} fill="#2EC4B6" stroke={TEAL} strokeWidth={3.5} />
           {/* Cabeza */}
-          <Rect x={34} y={24} width={132} height={104} rx={42} fill="url(#pulsiShell)" stroke={TEAL} strokeWidth={4} />
+          <Rect x={34} y={24} width={132} height={104} rx={42} fill={`url(#pulsiShell-${uid})`} stroke={TEAL} strokeWidth={4} />
           <Path d="M 48 47 Q 58 29 80 29" stroke="#FFFFFF" strokeWidth={5} opacity={0.8} fill="none" strokeLinecap="round" />
           {/* Pantalla facial */}
-          <Rect x={52} y={44} width={96} height={66} rx={28} fill="url(#pulsiScreen)" stroke="#1B6670" strokeWidth={2} />
+          <Rect x={52} y={44} width={96} height={66} rx={28} fill={`url(#pulsiScreen-${uid})`} stroke="#1B6670" strokeWidth={2} />
           <Path d="M 64 53 Q 100 44 136 53" stroke="#5EE3D6" strokeWidth={1.5} opacity={0.25} fill="none" />
           <Circle cx={64} cy={97} r={6} fill={CHEEK} opacity={0.55} />
           <Circle cx={136} cy={97} r={6} fill={CHEEK} opacity={0.55} />
@@ -368,9 +369,9 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
           {/* Cuello y cuerpo */}
           <Rect x={90} y={126} width={20} height={12} fill={NECK} />
           <Arms mood={mood} />
-          <Rect x={50} y={136} width={100} height={66} rx={32} fill="url(#pulsiShell)" stroke={TEAL} strokeWidth={4} />
+          <Rect x={50} y={136} width={100} height={66} rx={32} fill={`url(#pulsiShell-${uid})`} stroke={TEAL} strokeWidth={4} />
           <Path d="M 68 143 Q 100 158 132 143" stroke="#9ADFD7" strokeWidth={3} fill="none" opacity={0.8} />
-          <Circle cx={100} cy={169} r={19} fill="url(#pulsiTeal)" stroke="#0E8C86" strokeWidth={2} />
+          <Circle cx={100} cy={169} r={19} fill={`url(#pulsiTeal-${uid})`} stroke="#0E8C86" strokeWidth={2} />
           <Path d="M 85 169 H 94 L 99 160 L 105 178 L 110 169 H 116" stroke="#FFFFFF" strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
           <Circle cx={65} cy={184} r={3} fill="#2EC4B6" opacity={0.8} />
           <Circle cx={135} cy={184} r={3} fill="#2EC4B6" opacity={0.8} />

@@ -217,7 +217,7 @@ export default function CalculadoraScreen() {
               placeholder={field.placeholder}
               keyboardType={Platform.OS === 'ios' ? 'numbers-and-punctuation' : 'numeric'}
               error={errors[field.key]}
-              help={field.help}
+              helper={field.help}
               returnKeyType="next"
             />
           );

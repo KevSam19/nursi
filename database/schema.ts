@@ -372,4 +372,4 @@ export const MIGRATIONS: Migration[] = [
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1]?.version ?? 0;
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.2.1';

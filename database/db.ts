@@ -29,9 +29,27 @@ export function getDb(): Promise<SQLiteDatabase> {
   return dbPromise;
 }
 
+const BOOT_TIMEOUT_MS = 8000;
+
+/** Falla con error claro si la promesa nativa no resuelve, en vez de colgar el arranque. */
+function withBootTimeout<T>(promise: Promise<T>, what: string): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => {
+      setTimeout(
+        () => reject(new Error(`Tiempo de espera agotado al ${what}. Cierra y vuelve a abrir NURSI.`)),
+        BOOT_TIMEOUT_MS,
+      );
+    }),
+  ]);
+}
+
 async function boot(): Promise<SQLiteDatabase> {
-  const key = await getDatabaseKey();
-  const db = await SQLite.openDatabaseAsync(DB_NAME, { key });
+  const key = await withBootTimeout(getDatabaseKey(), 'obtener la clave de la base local');
+  const db = await withBootTimeout(
+    SQLite.openDatabaseAsync(DB_NAME, { key }),
+    'abrir la base de datos local',
+  );
   try {
     await db.execAsync('PRAGMA foreign_keys = ON;');
     await db.execAsync('PRAGMA journal_mode = WAL;');
