@@ -1,6 +1,6 @@
 {
   "name": "nursi",
-  "version": "1.2.1",
+  "version": "1.2.3",
   "private": true,
   "description": "NURSI — Enfermería en tus manos. App móvil offline con base de datos cifrada.",
   "main": "expo-router/entry",

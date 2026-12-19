@@ -9,13 +9,13 @@
 **App móvil de estudio y práctica de enfermería, 100 % offline y en español de México.**
 Sin cuentas, sin servidores, sin anuncios y sin telemetría: todo vive en tu teléfono.
 
-![Versión](https://img.shields.io/badge/versi%C3%B3n-1.2.1-0B3B4A?style=for-the-badge)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-1.2.3-0B3B4A?style=for-the-badge)
 ![Plataforma](https://img.shields.io/badge/plataforma-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
 ![Offline](https://img.shields.io/badge/100%25-offline-2E7D6B?style=for-the-badge)
 ![Idioma](https://img.shields.io/badge/idioma-espa%C3%B1ol%20(M%C3%A9xico)-C8102E?style=for-the-badge)
 ![Uso](https://img.shields.io/badge/uso-educativo-6A5ACD?style=for-the-badge)
 
-### 📥 [Descargar NURSI 1.2.1 para Android (APK)](https://github.com/KevSam19/nursi/releases/download/v1.2.1/nursi-1.2.1.apk)
+### 📥 [Descargar NURSI 1.2.3 para Android (APK)](https://github.com/KevSam19/nursi/releases/download/v1.2.3/nursi-1.2.3.apk)
 
 *APK compilado automáticamente en GitHub Actions. Está firmado con la firma de depuración de Expo: sirve para instalar y probar en tu teléfono, **no** para Google Play.*
 
@@ -62,7 +62,7 @@ Todo funciona **sin internet** y tus datos personales se quedan en el propio tel
 
 ## 📲 Instalar en tu celular (Android)
 
-1. Toca el enlace de descarga: **[nursi-1.2.1.apk](https://github.com/KevSam19/nursi/releases/download/v1.2.1/nursi-1.2.1.apk)**.
+1. Toca el enlace de descarga: **[nursi-1.2.3.apk](https://github.com/KevSam19/nursi/releases/download/v1.2.3/nursi-1.2.3.apk)**.
 2. Abre el archivo descargado. Si Android pide permiso para instalar apps de esta fuente, acéptalo solo para tu navegador o gestor de archivos.
 3. Toca **Instalar** y luego **Abrir**.
 4. Completa el registro inicial (bienvenida, rol/tema y nombre) y listo: NURSI ya funciona sin internet.
@@ -88,7 +88,7 @@ Todo funciona **sin internet** y tus datos personales se quedan en el propio tel
 
 ## ✅ Estado del proyecto
 
-- ✅ **APK compilando en GitHub Actions**: la versión **1.0.0 ya salió en verde** y se publicó en Releases; la 1.2.1 se compila con el mismo flujo.
+- ✅ **APK compilando en GitHub Actions**: la versión **1.0.0 ya salió en verde** y se publicó en Releases; la 1.2.3 se compila con el mismo flujo.
 - ✅ **71/71 pruebas de lógica** (`node --test`): fórmulas de las 13 calculadoras, validaciones y el contenedor cifrado `.nursibak`.
 - ✅ **Migraciones y seed en SQLite real**: 30 tablas, 0 violaciones de llaves foráneas y todo el contenido cargado.
 - ✅ **Prueba de humo de repositorios**: perfil, racha y XP, logros, lecciones, exámenes, tarjetas, biblioteca, calculadoras, apuntes, prácticas, tareas y búsqueda global.
@@ -225,7 +225,7 @@ Antes de publicar:
 
 <div align="center">
 
-**NURSI 1.2.1** · Hecha con 💙 para estudiantes y personal de enfermería
+**NURSI 1.2.3** · Hecha con 💙 para estudiantes y personal de enfermería
 
 Proyecto privado de uso educativo. El contenido clínico debe revisarse y adaptarse a los protocolos de tu institución antes de usarlo en la práctica.
 
