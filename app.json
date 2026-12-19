@@ -54,13 +54,17 @@
         "expo-build-properties",
         {
           "android": {
-            "useSQLCipher": true,
             "minSdkVersion": 24
           },
           "ios": {
-            "useSQLCipher": true,
             "deploymentTarget": "15.1"
           }
+        }
+      ],
+      [
+        "expo-sqlite",
+        {
+          "useSQLCipher": true
         }
       ]
     ],
