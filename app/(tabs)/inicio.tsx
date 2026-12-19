@@ -11,7 +11,6 @@ import {
   getWeeklyActivity,
   listFlashcards,
   listSubjects,
-  ROLE_LABELS,
   type DayActivity,
   type SubjectSummary,
 } from '@/database';
@@ -29,6 +28,7 @@ import {
   Txt,
   type IoniconName,
 } from '@/components/ui';
+import { NowClock } from '@/components/NowClock';
 import { PulsI } from '@/components/PulsI';
 import { formatNumber, greetingForHour, relativeDay } from '@/utils/format';
 import { levelProgress, titleForLevel } from '@/utils/level';
@@ -111,6 +111,7 @@ export default function InicioScreen() {
           <Txt variant="caption" color="primary">NURSI · TU ESPACIO DE ENFERMERÍA</Txt>
           <Txt variant="title">{greetingForHour(hour)},</Txt>
           <Txt variant="heading" weight="extrabold" numberOfLines={1}>{profile.display_name || 'colega'} 👋</Txt>
+          <NowClock />
         </View>
         <View style={{ width: 44, height: 44, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.primarySoft, borderWidth: 1, borderColor: theme.colors.border }}>
           <Txt variant="subheading" weight="extrabold" color="primary">N</Txt>

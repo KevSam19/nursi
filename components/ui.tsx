@@ -1,6 +1,7 @@
 import React from 'react';
 import {
   ActivityIndicator,
+  Animated,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -91,7 +92,7 @@ export function Screen({ children, header, scroll = true, padded = true, content
   const theme = useTheme();
   const pad = padded ? { paddingHorizontal: theme.space.lg, paddingTop: theme.space.md } : null;
   return (
-    <SafeAreaView style={[styles.safe, { backgroundColor: backgroundColor ?? theme.colors.bg }]} edges={['top', 'left', 'right']}>
+    <SafeAreaView style={[styles.safe, { backgroundColor: backgroundColor ?? theme.colors.bg }]} edges={['top', 'left', 'right', 'bottom']}>
       {header}
       {scroll ? (
         <ScrollView
@@ -368,18 +369,57 @@ export function Chip({
   );
 }
 
+// ------------------------------ FadeIn ---------------------------------
+
+/** Entrada suave: fade + sube unos px. Respeta "reducir movimiento". */
+export function FadeIn({ children, delay = 0, style }: { children: React.ReactNode; delay?: number; style?: StyleProp<ViewStyle> }) {
+  const theme = useTheme();
+  const anim = React.useRef(new Animated.Value(theme.reduceMotion ? 1 : 0)).current;
+  React.useEffect(() => {
+    if (theme.reduceMotion) {
+      anim.setValue(1);
+      return undefined;
+    }
+    anim.setValue(0);
+    const animation = Animated.timing(anim, {
+      toValue: 1,
+      duration: 420,
+      delay,
+      useNativeDriver: true,
+      easing: Animated.Easing.out(Animated.Easing.cubic),
+    });
+    animation.start();
+    return () => animation.stop();
+  }, [anim, delay, theme.reduceMotion]);
+  const translateY = anim.interpolate({ inputRange: [0, 1], outputRange: [14, 0] });
+  return (
+    <Animated.View style={[style, { opacity: anim, transform: [{ translateY }] }]}>{children}</Animated.View>
+  );
+}
+
 // ------------------------------ ProgressBar ------------------------------
 
 export function ProgressBar({ percent, color, height = 8, trackColor }: { percent: number; color?: string; height?: number; trackColor?: string }) {
   const theme = useTheme();
   const safe = Math.max(0, Math.min(100, Math.round(percent)));
+  const anim = React.useRef(new Animated.Value(theme.reduceMotion ? safe : 0)).current;
+  React.useEffect(() => {
+    if (theme.reduceMotion) {
+      anim.setValue(safe);
+      return undefined;
+    }
+    const animation = Animated.timing(anim, { toValue: safe, duration: 650, useNativeDriver: false, easing: Animated.Easing.out(Animated.Easing.cubic) });
+    animation.start();
+    return () => animation.stop();
+  }, [anim, safe, theme.reduceMotion]);
+  const width = anim.interpolate({ inputRange: [0, 100], outputRange: ['0%', '100%'] });
   return (
     <View
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: safe }}
       style={{ height, borderRadius: height / 2, backgroundColor: trackColor ?? theme.colors.surfaceAlt, overflow: 'hidden' }}
     >
-      <View style={{ width: `${safe}%`, height: '100%', borderRadius: height / 2, backgroundColor: color ?? theme.colors.primary }} />
+      <Animated.View style={{ width, height: '100%', borderRadius: height / 2, backgroundColor: color ?? theme.colors.primary }} />
     </View>
   );
 }

@@ -6,7 +6,7 @@ import { useProfileStore } from '@/stores/useProfile';
 import { useAsync } from '@/hooks/useAsync';
 import { useFocusReload } from '@/hooks/useFocusReload';
 import { countStudyStats, getDb, listFlashcards, listSubjects, type SubjectSummary } from '@/database';
-import { Card, Chip, ErrorState, IconBadge, LoadingState, ProgressBar, Screen, SectionTitle, Txt } from '@/components/ui';
+import { Card, Chip, ErrorState, FadeIn, IconBadge, LoadingState, ProgressBar, Screen, SectionTitle, Txt } from '@/components/ui';
 import { PulsI } from '@/components/PulsI';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -96,9 +96,9 @@ export default function AprenderScreen() {
           </Card>
 
           <SectionTitle title="Materias" subtitle="Elige una materia para ver sus lecciones" />
-          {data.subjects.map((subject) => (
+          {data.subjects.map((subject, index) => (
+            <FadeIn key={subject.id} delay={Math.min(index * 60, 420)}>
             <Card
-              key={subject.id}
               onPress={() => router.push({ pathname: '/materia/[slug]', params: { slug: subject.slug } })}
               style={{ gap: theme.space.sm }}
             >
@@ -124,6 +124,7 @@ export default function AprenderScreen() {
                 {subject.completed_count} de {subject.lesson_count} lecciones completadas
               </Txt>
             </Card>
+            </FadeIn>
           ))}
           {data.subjects.length === 0 ? (
             <Card tone="alt">

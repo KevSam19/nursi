@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useState } from 'react';
 import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -7,6 +7,8 @@ import { useProfileStore } from '@/stores/useProfile';
 import { useFocusReload } from '@/hooks/useFocusReload';
 import { ROLE_LABELS } from '@/database';
 import { Card, Chip, IconBadge, ProgressBar, Screen, StatTile, Txt, type IoniconName } from '@/components/ui';
+import { NowClock } from '@/components/NowClock';
+import { UsageTutorial } from '@/components/UsageTutorial';
 import { PulsI } from '@/components/PulsI';
 import { formatNumber } from '@/utils/format';
 import { levelProgress, titleForLevel } from '@/utils/level';
@@ -25,6 +27,7 @@ export default function EspacioScreen() {
     void refresh();
   }, [refresh]);
   useFocusReload(refreshAll);
+  const [showTutorial, setShowTutorial] = useState(false);
 
   if (!profile) {
     return (
@@ -81,6 +84,12 @@ export default function EspacioScreen() {
         { label: 'Configuración', hint: 'Perfil, tema, texto y privacidad', icon: 'settings-outline', onPress: () => router.push('/configuracion'), tone: 'primary' },
       ],
     },
+    {
+      title: 'Ayuda',
+      items: [
+        { label: 'Tutorial de uso', hint: 'Recorrido paso a paso por NURSI', icon: 'school-outline', onPress: () => setShowTutorial(true), tone: 'primary' },
+      ],
+    },
   ];
 
   return (
@@ -108,6 +117,8 @@ export default function EspacioScreen() {
           </Txt>
         </View>
       </Card>
+
+      <NowClock style={{ marginTop: theme.space.xs }} />
 
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: theme.space.sm }}>
         <StatTile icon="flame-outline" label="Racha" value={`${profile.streak_days}`} hint={profile.streak_days === 1 ? 'día activo' : 'días activos'} tone="gold" />
@@ -167,6 +178,8 @@ export default function EspacioScreen() {
           NURSI no tiene cuentas ni servidores: tu perfil, apuntes y avances están cifrados con SQLCipher solo en este teléfono. Crea respaldos para no perderlos.
         </Txt>
       </Card>
+
+      <UsageTutorial visible={showTutorial} onClose={() => setShowTutorial(false)} />
     </Screen>
   );
 }
