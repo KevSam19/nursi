@@ -41,8 +41,18 @@ jobs:
           EXPO_NO_TELEMETRY: "1"
 
       - name: Compilar APK release
-        run: ./gradlew assembleRelease --no-daemon --stacktrace
         working-directory: android
+        run: |
+          for intento in 1 2 3; do
+            echo "Intento ${intento} de 3..."
+            if ./gradlew assembleRelease --no-daemon --stacktrace; then
+              exit 0
+            fi
+            if [ "$intento" = "3" ]; then
+              exit 1
+            fi
+            sleep 30
+          done
 
       - name: Preparar APK
         run: |
