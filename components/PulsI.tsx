@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
-import Svg, { Circle, Ellipse, G, Line, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Ellipse, G, Line, Path, Rect, Defs, LinearGradient, Stop } from 'react-native-svg';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -248,17 +248,22 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
   const tilt = useSharedValue(0);
   const pulse = useSharedValue(1);
   const float = useSharedValue(0);
+  const aura = useSharedValue(0);
 
   useEffect(() => {
     cancelAnimation(bob);
     cancelAnimation(tilt);
     cancelAnimation(pulse);
     cancelAnimation(float);
+    cancelAnimation(aura);
     bob.value = 0;
     tilt.value = 0;
     pulse.value = 1;
     float.value = 0;
+    aura.value = 0;
     if (!motion) return;
+
+    aura.value = withRepeat(withTiming(1, { duration: 1900, easing: Easing.inOut(Easing.sin) }), -1, true);
 
     const slow = mood === 'descansando' || mood === 'estudiando';
     bob.value = withRepeat(
@@ -285,7 +290,7 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
     if (mood === 'descansando' || mood === 'pensando' || mood === 'celebrando' || mood === 'motivando') {
       float.value = withRepeat(withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.quad) }), -1, true);
     }
-  }, [mood, motion, bob, tilt, pulse, float]);
+  }, [mood, motion, bob, tilt, pulse, float, aura]);
 
   const robotStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: bob.value }, { rotate: `${tilt.value}deg` }, { scale: pulse.value }],
@@ -293,6 +298,10 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
   const floatStyle = useAnimatedStyle(() => ({
     opacity: float.value * 0.9 + 0.1,
     transform: [{ translateY: -float.value * 10 }, { translateX: float.value * 4 }],
+  }));
+  const auraStyle = useAnimatedStyle(() => ({
+    opacity: 0.18 + aura.value * 0.18,
+    transform: [{ scale: 0.92 + aura.value * 0.13 }],
   }));
   const floatSecondStyle = useAnimatedStyle(() => ({
     opacity: float.value * 0.7 + 0.1,
@@ -304,6 +313,7 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
 
   return (
     <View style={[{ width: size, height }, style]} accessibilityLabel={`PULSI, expresión ${mood.replace('_', ' ')}`} accessible>
+      <Animated.View pointerEvents="none" style={[styles.aura, { width: size * 0.78, height: size * 0.78, borderRadius: size, left: size * 0.11, top: size * 0.12, borderColor: theme.mode === 'dark' ? '#5EE3D6' : '#2EC4B6' }, auraStyle]} />
       {mood === 'descansando' ? (
         <>
           <Animated.Text style={[styles.floatGlyph, { fontSize: 26 * scale, left: 156 * scale, top: 6 * scale, color: theme.colors.primary }, floatStyle]}>z</Animated.Text>
@@ -321,19 +331,36 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
       ) : null}
       <Animated.View style={[{ width: size, height, marginTop: 6 * scale }, robotStyle]}>
         <Svg width={size} height={height} viewBox="0 0 200 210">
+          <Defs>
+            <LinearGradient id="pulsiShell" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0" stopColor="#FFFFFF" />
+              <Stop offset="1" stopColor="#CDEFEA" />
+            </LinearGradient>
+            <LinearGradient id="pulsiTeal" x1="0" y1="0" x2="1" y2="1">
+              <Stop offset="0" stopColor="#55E1D2" />
+              <Stop offset="1" stopColor="#0E8C86" />
+            </LinearGradient>
+            <LinearGradient id="pulsiScreen" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0" stopColor="#123F4A" />
+              <Stop offset="1" stopColor="#071F2A" />
+            </LinearGradient>
+          </Defs>
           <Ellipse cx={100} cy={204} rx={58} ry={7} fill={theme.colors.shadow} opacity={theme.mode === 'dark' ? 0.45 : 0.12} />
           <Extra mood={mood} />
-          {/* Tapón de enfermería con cruz */}
-          <Rect x={70} y={4} width={60} height={26} rx={12} fill="#FFFFFF" stroke={TEAL} strokeWidth={4} />
+          {/* Antena y cofia clínica */}
+          <Circle cx={100} cy={5} r={5} fill="#F4B740" />
+          <Rect x={70} y={7} width={60} height={26} rx={12} fill="url(#pulsiShell)" stroke={TEAL} strokeWidth={4} />
           <Rect x={97} y={9} width={6} height={16} rx={2} fill={TEAL} />
           <Rect x={92} y={14} width={16} height={6} rx={2} fill={TEAL} />
           {/* Orejas / audífonos */}
           <Circle cx={30} cy={80} r={10} fill="#2EC4B6" stroke={TEAL} strokeWidth={3.5} />
           <Circle cx={170} cy={80} r={10} fill="#2EC4B6" stroke={TEAL} strokeWidth={3.5} />
           {/* Cabeza */}
-          <Rect x={34} y={24} width={132} height={104} rx={42} fill={SHELL} stroke={TEAL} strokeWidth={4} />
+          <Rect x={34} y={24} width={132} height={104} rx={42} fill="url(#pulsiShell)" stroke={TEAL} strokeWidth={4} />
+          <Path d="M 48 47 Q 58 29 80 29" stroke="#FFFFFF" strokeWidth={5} opacity={0.8} fill="none" strokeLinecap="round" />
           {/* Pantalla facial */}
-          <Rect x={52} y={44} width={96} height={66} rx={28} fill={INK} />
+          <Rect x={52} y={44} width={96} height={66} rx={28} fill="url(#pulsiScreen)" stroke="#1B6670" strokeWidth={2} />
+          <Path d="M 64 53 Q 100 44 136 53" stroke="#5EE3D6" strokeWidth={1.5} opacity={0.25} fill="none" />
           <Circle cx={64} cy={97} r={6} fill={CHEEK} opacity={0.55} />
           <Circle cx={136} cy={97} r={6} fill={CHEEK} opacity={0.55} />
           <Eyes mood={mood} />
@@ -341,10 +368,12 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
           {/* Cuello y cuerpo */}
           <Rect x={90} y={126} width={20} height={12} fill={NECK} />
           <Arms mood={mood} />
-          <Rect x={50} y={136} width={100} height={66} rx={32} fill={SHELL} stroke={TEAL} strokeWidth={4} />
-          <Circle cx={100} cy={169} r={17} fill="#2EC4B6" />
-          <Rect x={97} y={158} width={6} height={22} rx={2} fill="#FFFFFF" />
-          <Rect x={89} y={166} width={22} height={6} rx={2} fill="#FFFFFF" />
+          <Rect x={50} y={136} width={100} height={66} rx={32} fill="url(#pulsiShell)" stroke={TEAL} strokeWidth={4} />
+          <Path d="M 68 143 Q 100 158 132 143" stroke="#9ADFD7" strokeWidth={3} fill="none" opacity={0.8} />
+          <Circle cx={100} cy={169} r={19} fill="url(#pulsiTeal)" stroke="#0E8C86" strokeWidth={2} />
+          <Path d="M 85 169 H 94 L 99 160 L 105 178 L 110 169 H 116" stroke="#FFFFFF" strokeWidth={3} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <Circle cx={65} cy={184} r={3} fill="#2EC4B6" opacity={0.8} />
+          <Circle cx={135} cy={184} r={3} fill="#2EC4B6" opacity={0.8} />
         </Svg>
       </Animated.View>
     </View>
@@ -352,6 +381,7 @@ export function PulsI({ mood = 'feliz', size = 180, animated = true, style }: Pu
 }
 
 const styles = StyleSheet.create({
+  aura: { position: 'absolute', borderWidth: 2, borderStyle: 'dashed' },
   floatGlyph: {
     position: 'absolute',
     fontWeight: '800',

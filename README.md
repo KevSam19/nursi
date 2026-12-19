@@ -1,5 +1,14 @@
 # NURSI — Enfermería en tus manos
 
+## NURSI 1.2.0 — rediseño visual y PULSI animado
+
+- Inicio rediseñado con panel de progreso de alto contraste y jerarquía visual más clara.
+- PULSI actualizado con acabado más pulido, detalles clínicos, iluminación por capas y halo animado.
+- Barra de navegación inferior flotante, con mayor separación y elevación visual.
+- Se conserva el modo claro/oscuro y la opción de reducir movimiento.
+- El flujo Android valida TypeScript y pruebas lógicas antes de compilar, y publica checksum SHA-256 junto al APK.
+
+
 App móvil de estudio y práctica de enfermería, **100 % offline**, en español de México. Incluye academia con lecciones y exámenes, biblioteca clínica con referencias, 13 calculadoras, tarjetas de memoria con repaso espaciado, apuntes, registro de prácticas, tareas, logros con XP y respaldos cifrados. La mascota **PULSI** acompaña el avance con 10 expresiones.
 
 Sin cuentas, sin servidores, sin anuncios, sin telemetría. Todos los datos personales viven en una base SQLite cifrada con SQLCipher en el propio teléfono.

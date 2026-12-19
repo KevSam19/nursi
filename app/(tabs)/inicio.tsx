@@ -105,37 +105,55 @@ export default function InicioScreen() {
 
   return (
     <Screen>
-      {/* Saludo y héroe */}
-      <View style={{ gap: 2 }}>
-        <Txt variant="small" color="textMuted">
-          {ROLE_LABELS[profile.role]} · NURSI
-        </Txt>
-        <Txt variant="title">
-          {greetingForHour(hour)}, {profile.display_name || 'colega'}
-        </Txt>
+      {/* Encabezado */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingTop: 4 }}>
+        <View style={{ flex: 1, gap: 3 }}>
+          <Txt variant="caption" color="primary">NURSI · TU ESPACIO DE ENFERMERÍA</Txt>
+          <Txt variant="title">{greetingForHour(hour)},</Txt>
+          <Txt variant="heading" weight="extrabold" numberOfLines={1}>{profile.display_name || 'colega'} 👋</Txt>
+        </View>
+        <View style={{ width: 44, height: 44, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.colors.primarySoft, borderWidth: 1, borderColor: theme.colors.border }}>
+          <Txt variant="subheading" weight="extrabold" color="primary">N</Txt>
+        </View>
       </View>
 
-      <Card tone="primary" style={{ gap: theme.space.sm, padding: theme.space.lg }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: theme.space.sm }}>
-          <View style={{ flex: 1, gap: 6 }}>
-            <Txt variant="caption" color="textMuted">
-              Nivel {progress.level} · {titleForLevel(progress.level)}
-            </Txt>
-            <Txt variant="heading" weight="extrabold">
-              {profile.xp} XP
-            </Txt>
-            <ProgressBar percent={progress.percent} height={10} />
-            <Txt variant="small" color="textMuted">
-              {progress.remaining > 0 ? `Te faltan ${progress.remaining} XP para el nivel ${progress.level + 1}` : '¡Nivel máximo alcanzado!'}
-            </Txt>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
-              <Chip icon="flame-outline" label={`Racha: ${streak} ${streak === 1 ? 'día' : 'días'}`} tone="gold" />
-              <Chip icon="trophy-outline" label={`${overview?.achievementsEarned ?? 0}/${overview?.achievementsTotal ?? 12} logros`} tone="primary" />
+      {/* Panel principal rediseñado */}
+      <View style={{ overflow: 'hidden', borderRadius: 28, backgroundColor: theme.mode === 'dark' ? '#0B303A' : '#0B3B4A', padding: 18, ...theme.shadow.floating }}>
+        <View pointerEvents="none" style={{ position: 'absolute', width: 210, height: 210, borderRadius: 105, right: -70, top: -92, backgroundColor: '#1B7775', opacity: 0.36 }} />
+        <View pointerEvents="none" style={{ position: 'absolute', width: 150, height: 150, borderRadius: 75, right: 55, bottom: -105, backgroundColor: '#2EC4B6', opacity: 0.16 }} />
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+          <View style={{ flex: 1, gap: 5 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <View style={{ width: 7, height: 7, borderRadius: 4, backgroundColor: '#5EE3D6' }} />
+              <Txt variant="caption" color="#A9EDE5">TU PROGRESO</Txt>
+            </View>
+            <Txt variant="heading" weight="extrabold" color="#FFFFFF">Nivel {progress.level}</Txt>
+            <Txt variant="small" color="#B9D8DD">{titleForLevel(progress.level)}</Txt>
+            <View style={{ marginTop: 8, gap: 7 }}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Txt variant="caption" color="#D7F3F1">EXPERIENCIA</Txt>
+                <Txt variant="caption" weight="bold" color="#FFFFFF">{profile.xp} XP</Txt>
+              </View>
+              <View style={{ height: 9, borderRadius: 9, backgroundColor: 'rgba(255,255,255,0.18)', overflow: 'hidden' }}>
+                <View style={{ height: '100%', width: `${progress.percent}%`, borderRadius: 9, backgroundColor: '#5EE3D6' }} />
+              </View>
+              <Txt variant="caption" color="#B9D8DD">
+                {progress.remaining > 0 ? `${progress.remaining} XP para el nivel ${progress.level + 1}` : '¡Nivel máximo alcanzado!'}
+              </Txt>
             </View>
           </View>
-          <PulsI mood={mood} size={124} />
+          <PulsI mood={mood} size={126} />
         </View>
-      </Card>
+        <View style={{ height: 1, backgroundColor: 'rgba(255,255,255,0.16)', marginVertical: 14 }} />
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, paddingVertical: 8, borderRadius: 30, backgroundColor: 'rgba(244,183,64,0.16)' }}>
+            <Txt variant="small" color="#FFD47A">🔥 Racha: {streak} {streak === 1 ? 'día' : 'días'}</Txt>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, paddingVertical: 8, borderRadius: 30, backgroundColor: 'rgba(94,227,214,0.15)' }}>
+            <Txt variant="small" color="#BDF5EE">🏆 {overview?.achievementsEarned ?? 0}/{overview?.achievementsTotal ?? 12} logros</Txt>
+          </View>
+        </View>
+      </View>
 
       {loading && !data ? <LoadingState label="Cargando tu día…" /> : null}
       {error ? <ErrorState message={error} onRetry={() => void reload()} /> : null}
