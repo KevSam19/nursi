@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, View, StyleSheet, Pressable } from 'react-native';
+import { Animated, Easing, View, StyleSheet, Pressable } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '@/theme';
 import { AppButton, Card, IconBadge, Txt, type IoniconName } from '@/components/ui';
@@ -69,7 +69,7 @@ export function UsageTutorial({ visible, onClose }: UsageTutorialProps) {
       } else {
         Animated.parallel([
           Animated.timing(fade, { toValue: 1, duration: 220, useNativeDriver: true }),
-          Animated.timing(translateY, { toValue: 0, duration: 280, useNativeDriver: true, easing: Animated.Easing.out(Animated.Easing.cubic) }),
+          Animated.timing(translateY, { toValue: 0, duration: 280, useNativeDriver: true, easing: Easing.out(Easing.cubic) }),
         ]).start();
       }
     }

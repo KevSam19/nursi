@@ -2,6 +2,7 @@ import React from 'react';
 import {
   ActivityIndicator,
   Animated,
+  Easing,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -386,7 +387,7 @@ export function FadeIn({ children, delay = 0, style }: { children: React.ReactNo
       duration: 420,
       delay,
       useNativeDriver: true,
-      easing: Animated.Easing.out(Animated.Easing.cubic),
+      easing: Easing.out(Easing.cubic),
     });
     animation.start();
     return () => animation.stop();
@@ -408,7 +409,7 @@ export function ProgressBar({ percent, color, height = 8, trackColor }: { percen
       anim.setValue(safe);
       return undefined;
     }
-    const animation = Animated.timing(anim, { toValue: safe, duration: 650, useNativeDriver: false, easing: Animated.Easing.out(Animated.Easing.cubic) });
+    const animation = Animated.timing(anim, { toValue: safe, duration: 650, useNativeDriver: false, easing: Easing.out(Easing.cubic) });
     animation.start();
     return () => animation.stop();
   }, [anim, safe, theme.reduceMotion]);
