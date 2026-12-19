@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "lib": ["ES2020"],
+    "types": ["node"],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": ".test-build"
+  },
+  "include": ["modules/calculators/**/*.ts", "backup/crypto.ts", "utils/validation.ts", "utils/format.ts", "tests/**/*.ts"]
+}

@@ -1,0 +1,15 @@
+node_modules
+.expo/
+dist/
+build/
+.test-build/
+*.jks
+*.keystore
+*.mobileprovision
+.env
+.env.*
+!.env.example
+ios/
+android/
+*.log
+.DS_Store

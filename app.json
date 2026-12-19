@@ -1,0 +1,79 @@
+{
+  "expo": {
+    "name": "NURSI",
+    "slug": "nursi",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "nursi",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#0B3B4A",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "mx.nursi.app",
+      "requireFullScreen": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": true,
+        "NSFaceIDUsageDescription": "NURSI no usa Face ID; la protección del dispositivo la gestiona el sistema."
+      }
+    },
+    "android": {
+      "package": "mx.nursi.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B3B4A",
+        "foregroundImage": "./assets/images/adaptive-icon.png"
+      },
+      "allowBackup": false,
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B3B4A",
+          "image": "./assets/images/pulsi-splash.png",
+          "imageWidth": 180
+        }
+      ],
+      [
+        "expo-secure-store",
+        {
+          "faceIDPermission": "NURSI no utiliza Face ID."
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "useSQLCipher": true,
+            "minSdkVersion": 24
+          },
+          "ios": {
+            "useSQLCipher": true,
+            "deploymentTarget": "15.1"
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "privacy": {
+        "analytics": false,
+        "ads": false,
+        "remoteServers": false,
+        "accounts": false
+      }
+    }
+  }
+}
